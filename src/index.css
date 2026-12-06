@@ -660,7 +660,7 @@ svg {
   border-radius: 11px;
   display: flex;
   align-items: center;
-  background: #f7eee2;
+  background: color-mix(in srgb, var(--cream) 80%, var(--gold));
 }
 .category-card.sage {
   background: #edf1e7;
@@ -755,7 +755,7 @@ svg {
 .product-photo {
   aspect-ratio: 1.32;
   position: relative;
-  background: #f3f3ea;
+  background: color-mix(in srgb, var(--cream) 90%, white);
   overflow: hidden;
 }
 .product-photo > a,
@@ -1175,7 +1175,7 @@ footer {
   opacity: 0.12;
 }
 .collection-head.peach {
-  background: #f7eee2;
+  background: color-mix(in srgb, var(--cream) 80%, var(--gold));
 }
 .collection-head.sage {
   background: #edf1e7;
@@ -1271,7 +1271,7 @@ footer {
 }
 .filter-panel {
   border: 1px solid var(--border);
-  background: #f6f8f1;
+  background: color-mix(in srgb, var(--cream) 92%, white);
   border-radius: 5px;
   padding: 15px;
   gap: 24px;
@@ -1356,9 +1356,9 @@ input[type="radio"] {
   color: var(--muted);
 }
 .unit-line strong {
-  border: 1px solid #a4b798;
+  border: 1px solid color-mix(in srgb, var(--leaf) 55%, var(--border));
   border-radius: 4px;
-  background: #f5f7f0;
+  background: color-mix(in srgb, var(--cream) 90%, var(--leaf));
   display: flex;
   gap: 12px;
   align-items: center;
@@ -1376,10 +1376,10 @@ input[type="radio"] {
 .quantity {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #d2dbca;
+  border: 1px solid color-mix(in srgb, var(--leaf) 40%, var(--border));
   border-radius: 5px;
   overflow: hidden;
-  background: #fff;
+  background: color-mix(in srgb, var(--cream) 96%, white);
   height: 37px;
 }
 .quantity button {
@@ -1451,7 +1451,7 @@ input[type="radio"] {
   position: absolute;
   right: 12px;
   top: 12px;
-  background: #f7f8f2;
+  background: color-mix(in srgb, var(--cream) 90%, white);
   z-index: 2;
   width: 32px;
   height: 32px;
@@ -1530,7 +1530,7 @@ input[type="radio"] {
   place-items: center;
 }
 .free-delivery {
-  background: #f3f6ed;
+  background: color-mix(in srgb, var(--cream) 90%, var(--leaf));
   border-radius: 6px;
   padding: 15px 17px;
   margin: 17px 0 5px;
@@ -1802,7 +1802,7 @@ input[type="radio"] {
   margin-top: 25px;
 }
 .order-summary {
-  background: #fafbf6;
+  background: color-mix(in srgb, var(--cream) 94%, white);
   position: sticky;
   top: 105px;
 }
@@ -1877,7 +1877,8 @@ input[type="radio"] {
   width: 100%;
   border: 1px solid #dce1d5;
   border-radius: 5px;
-  background: #fdfefa;
+  background: color-mix(in srgb, var(--cream) 94%, white);
+  color: var(--text);
   min-height: 43px;
   padding: 10px 12px;
   font-size: 13px;
@@ -1910,8 +1911,8 @@ textarea {
   color: var(--forest);
 }
 .payment-option.chosen {
-  border-color: #a6b69a;
-  background: #f6f8f0;
+  border-color: color-mix(in srgb, var(--leaf) 55%, var(--border));
+  background: color-mix(in srgb, var(--cream) 90%, var(--leaf));
 }
 .payment-option b {
   display: block;
@@ -2261,7 +2262,7 @@ textarea {
   height: 24px;
   display: grid;
   place-items: center;
-  background: #f2f4ee;
+  background: color-mix(in srgb, var(--cream) 90%, var(--leaf));
   border: 1px solid var(--border);
   border-radius: 50%;
   margin: 0 auto 7px;
@@ -4218,4 +4219,46 @@ textarea {
 .admin-tabs a.active,
 .admin-tabs button.active {
   color: var(--forest);
+}
+
+/* Light surfaces that must invert when a dark theme (or a dark custom
+   background) is active. Kept last so they win over the base rules. */
+:root[data-scheme="dark"] .quantity,
+:root[data-scheme="dark"] .filter-panel,
+:root[data-scheme="dark"] .order-summary,
+:root[data-scheme="dark"] .standalone-label select,
+:root[data-scheme="dark"] .admin-toolbar > input,
+:root[data-scheme="dark"] .admin-search,
+:root[data-scheme="dark"] .close-overlay,
+:root[data-scheme="dark"] .skip-link {
+  background: color-mix(in srgb, var(--cream) 88%, white 8%);
+  color: var(--text);
+  border-color: var(--border);
+}
+:root[data-scheme="dark"] .quantity button {
+  color: var(--text);
+}
+:root[data-scheme="dark"] .unit-line strong,
+:root[data-scheme="dark"] .free-delivery,
+:root[data-scheme="dark"] .payment-option.chosen,
+:root[data-scheme="dark"] .timeline li span {
+  background: color-mix(in srgb, var(--leaf) 16%, transparent);
+  color: var(--text);
+}
+:root[data-scheme="dark"] .collection-head.peach,
+:root[data-scheme="dark"] .collection-head.sage {
+  background: color-mix(in srgb, var(--cream) 82%, var(--gold));
+  color: var(--text);
+}
+:root[data-scheme="dark"] .newsletter-form form,
+:root[data-scheme="dark"] .currency-menu {
+  background: color-mix(in srgb, var(--cream) 88%, white 6%);
+}
+:root[data-scheme="dark"] .currency-trigger,
+:root[data-scheme="dark"] .currency-menu button.active {
+  color: var(--text);
+}
+:root[data-scheme="dark"] .brand small,
+:root[data-scheme="dark"] .footer-brand small {
+  color: var(--muted);
 }
