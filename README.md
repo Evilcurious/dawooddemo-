@@ -1,3 +1,33 @@
+# Dijla Ravi — storefront (React + TypeScript + Vite)
+
+Deployed on Vercel as **https://dawooddemo.vercel.app** (project `dawooddemo`).
+The storefront talks to Vercel serverless routes in `api/`, which talk to
+Supabase. See `STORE-OPERATIONS.md` for the operating notes.
+
+## Backend setup (required for catalogue, orders and owner sign-in)
+
+1. Create/choose a Supabase project.
+2. Run `supabase/schema.sql` (and optionally `supabase/seed-catalog.sql`) in
+   the Supabase SQL editor.
+3. Add these variables in Vercel → project `dawooddemo` → Settings →
+   Environment Variables (Production + Preview), then redeploy:
+
+   | Key | Used by |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` | browser client |
+   | `VITE_SUPABASE_ANON_KEY` | browser client |
+   | `NEXT_PUBLIC_SUPABASE_URL` | serverless API |
+   | `SUPABASE_SERVICE_ROLE_KEY` | serverless API (server only, never `VITE_`) |
+
+4. Owner access: create the Supabase Auth user, then insert its UUID into
+   `dr_admins` (step 8 of `supabase/schema.sql`). Email + password alone is not
+   enough — `lib/store-server.js` checks the allow-list for every owner API.
+5. Sign in at `/login?next=admin`, review prices, delivery fees and contact
+   details in Store admin → Settings before taking orders.
+
+Without step 3 the site still renders, but the API returns HTTP 503 with this
+checklist instead of a catalog.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
