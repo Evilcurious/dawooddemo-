@@ -14,7 +14,14 @@ export default function Shop() {
     sort = params.get("sort") || "featured",
     offer = params.get("offer") === "1",
     stock = params.get("inStock") === "1";
-  const cat = categories.find((c) => c.slug === selected);
+  // Accept common plural/singular variants (/fruits, /vegetable) so old links
+  // always resolve to the real category slug instead of a 404 page.
+  const cat = categories.find(
+    (c) =>
+      c.slug === selected ||
+      c.slug === selected.replace(/s$/, "") ||
+      `${c.slug}s` === selected,
+  );
   const set = (k: string, v: string) => {
     const next = new URLSearchParams(params);
     if (v) next.set(k, v);

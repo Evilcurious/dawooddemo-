@@ -92,7 +92,7 @@ export function Header() {
                 </>
               )}
             </div>
-            <NavLink to="/fruits">Fruits</NavLink>
+            <NavLink to="/fruit">Fruits</NavLink>
             <NavLink to="/vegetables">Vegetables</NavLink>
             <NavLink to="/about">About Us</NavLink>
             <NavLink to="/contact">Contact</NavLink>
@@ -221,7 +221,7 @@ function MobileMenu() {
         {[
           ["Home", "/"],
           ["Shop all produce", "/shop"],
-          ["Fresh Fruits", "/fruits"],
+          ["Fresh Fruits", "/fruit"],
           ["Fresh Vegetables", "/vegetables"],
           ["About Us", "/about"],
           ["Contact Us", "/contact"],
