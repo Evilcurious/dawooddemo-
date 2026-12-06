@@ -4,6 +4,10 @@ Deployed on Vercel as **https://dawooddemo.vercel.app** (project `dawooddemo`).
 The storefront talks to Vercel serverless routes in `api/`, which talk to
 Supabase. See `STORE-OPERATIONS.md` for the operating notes.
 
+Live backend: Supabase project `dawooddemo` (`sulohvqfaipzlxadlqon`, eu-central-1).
+Owner sign-in: `/login?next=admin` → `evilcurious6@gmail.com` (the account is
+listed in `dr_admins`; change the password from `/account` after first sign-in).
+
 ## Backend setup (required for catalogue, orders and owner sign-in)
 
 1. Create/choose a Supabase project.
