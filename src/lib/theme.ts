@@ -189,7 +189,7 @@ export function applyBranding(settings: Settings | null | undefined) {
   root.dataset.theme = settings?.theme || "heritage";
   root.dataset.glass = settings?.glass === false ? "off" : "on";
   root.dataset.scheme = isDark(vars.cream) ? "dark" : "light";
-  document.title = `${settings?.brand_name || "Dijla Ravi"} — Fresh Fruits & Vegetables`;
+  // Page titles are owned by App.tsx so per-route titles are not overwritten.
 }
 
 /** React hook: re-applies branding whenever settings change. */

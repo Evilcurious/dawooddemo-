@@ -4018,6 +4018,10 @@ textarea {
   color: var(--muted);
   letter-spacing: 0.02em;
 }
+.price-note.totals-note {
+  margin: -6px 0 4px;
+  line-height: 1.5;
+}
 
 /* ---------------------------------------------------------- branding UI */
 .branding-logo-row {

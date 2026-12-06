@@ -15,7 +15,10 @@ const Admin = lazy(() => import("./pages/Admin"));
 void handleGoogleRedirect();
 function Storefront() {
   const { pathname } = useLocation();
-  const { error, refresh, setOverlay, setQuick, products } = useStore();
+  const { error, refresh, setOverlay, setQuick, products, settings } =
+    useStore();
+  const storeName =
+    settings?.brand_name?.trim() || "Dijla Ravi Foodstuff Trading LLC";
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     setOverlay(null);
@@ -33,7 +36,7 @@ function Storefront() {
             : (slug[0] || "Home")
                 .replace(/-/g, " ")
                 .replace(/^\w/, (v) => v.toUpperCase());
-    document.title = `${title} | Dijla Ravi Foodstuff Trading LLC`;
+    document.title = `${title} | ${storeName}`;
     const product =
       slug[0] === "product"
         ? products.find((p) => p.slug === slug[1])
@@ -43,7 +46,7 @@ function Storefront() {
       ?.setAttribute(
         "content",
         product?.description ||
-          "Discover the fresh market at Dijla Ravi Foodstuff Trading LLC. Browse fruits and vegetables, see clear pack sizes and prices, and order for doorstep delivery.",
+          `Discover the fresh market at ${storeName}. Browse fruits and vegetables, see clear pack sizes and prices, and order for doorstep delivery.`,
       );
     document
       .querySelector('meta[property="og:title"]')
@@ -71,7 +74,7 @@ function Storefront() {
     ].includes(slug[0])
       ? "noindex, nofollow"
       : "index, follow";
-  }, [pathname, products]);
+  }, [pathname, products, storeName]);
   useEffect(() => {
     if (
       !("IntersectionObserver" in window) ||

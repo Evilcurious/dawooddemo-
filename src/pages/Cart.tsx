@@ -150,7 +150,7 @@ export function CartDrawer() {
   );
 }
 function Summary({ checkout = false }: { checkout?: boolean }) {
-  const { settings, subtotal, products, cart } = useStore();
+  const { settings, subtotal, products, cart, currencyCode } = useStore();
   const fee =
     settings && subtotal < settings.free_delivery_min
       ? settings.delivery_fee
@@ -189,6 +189,12 @@ function Summary({ checkout = false }: { checkout?: boolean }) {
         <strong>Total</strong>
         <strong>{money(subtotal + fee)}</strong>
       </div>
+      {currencyCode !== "AED" && (
+        <p className="price-note totals-note">
+          Shown in {currencyCode} at today&apos;s indicative rate. Your order is
+          recorded and charged in AED.
+        </p>
+      )}
       {!checkout && (
         <Link to="/checkout" className="btn full">
           Proceed to Checkout
