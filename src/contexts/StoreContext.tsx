@@ -16,6 +16,8 @@ import {
   type Review,
 } from "../lib/types";
 import supabase, { supabaseConfigured } from "../lib/supabase";
+import { applyBranding } from "../lib/theme";
+import { useCurrency } from "../lib/currency";
 type Catalog = {
   bestSellerIds: number[];
   products: Product[];
@@ -32,6 +34,8 @@ type State = {
   reviews: Review[];
   loading: boolean;
   error: string;
+  /** Display currency — changes re-render every price on the page. */
+  currencyCode: string;
   refresh: () => Promise<void>;
   cart: Record<string, number>;
   cartKey: string;
@@ -68,6 +72,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [quick, setQuick] = useState<Product | null>(null),
     [toast, setToast] = useState(""),
     [cartPulse, setPulse] = useState(0);
+  // Subscribing here means every price formatted with money() re-renders when
+  // the visitor switches currency in the header.
+  const { code: currencyCode } = useCurrency();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null),
     lock = useRef(false);
   const notify = useCallback((s: string) => {
@@ -75,6 +82,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(""), 4500);
   }, []);
+  // Paint the saved theme + branding as soon as settings arrive.
+  useEffect(() => {
+    applyBranding(data?.settings);
+  }, [data?.settings]);
   const refresh = useCallback(async () => {
     try {
       setData(await api<Catalog>("/api/catalog"));
@@ -171,6 +182,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return (
     <Store.Provider
       value={{
+        currencyCode,
         products,
         bestSellerIds: data?.bestSellerIds || [],
         categories: data?.categories || [],

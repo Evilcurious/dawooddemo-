@@ -53,12 +53,45 @@ export default async function handler(req, res) {
           .single(),
       ).config;
       const config = { ...current };
-      for (const key of ["hero_image", "promo_image"]) {
+      for (const key of ["hero_image", "promo_image", "logo_image"]) {
         if (!(key in values)) continue;
         const image = mediaUrl(values[key]);
         if (values[key] && !image)
           fail("Use an uploaded image URL or a local image from /images/.");
-        config[key] = image;
+        config[key] = image || (key === "logo_image" ? "/images/logo.webp" : "");
+      }
+      // Branding -------------------------------------------------------
+      const themes = [
+        "heritage",
+        "sage",
+        "midnight",
+        "terracotta",
+        "ocean",
+        "blush",
+        "monochrome",
+        "custom",
+      ];
+      if ("theme" in values) {
+        if (!themes.includes(values.theme)) fail("Choose a listed theme.");
+        config.theme = values.theme;
+      }
+      for (const key of [
+        "theme_primary",
+        "theme_accent",
+        "theme_background",
+      ]) {
+        if (!(key in values)) continue;
+        const colour = text(values[key], 7);
+        if (colour && !/^#[0-9a-fA-F]{6}$/.test(colour))
+          fail("Theme colours must be six-digit hex values, e.g. #163d2b.");
+        config[key] = colour.toLowerCase();
+      }
+      if ("glass" in values) config.glass = !!values.glass;
+      for (const key of ["brand_name", "brand_tagline"]) {
+        if (!(key in values)) continue;
+        const label = text(values[key], key === "brand_name" ? 40 : 48);
+        if (!label) fail("Business name and tagline cannot be blank.");
+        config[key] = label;
       }
       for (const key of [
         "announcement",

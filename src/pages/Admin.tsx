@@ -30,6 +30,7 @@ import {
 } from "../lib/types";
 import supabase from "../lib/supabase";
 import { Overlay, Eyebrow, Spinner } from "../components/UI";
+import { BrandingPanel } from "./Branding";
 type AdminData = { orders: Order[]; reviews: Review[]; messages: Message[] };
 type Editor = { kind: "product" | "category"; item?: Product | Category };
 const statuses = [
@@ -164,6 +165,7 @@ export default function Admin() {
           "Categories",
           "Orders",
           "Settings",
+          "Branding",
           "Banners",
           "Reviews",
           "Inbox",
@@ -476,6 +478,17 @@ export default function Admin() {
             <Check size={16} />
           </button>
         </form>
+      )}
+      {tab === "Branding" && settings && token && (
+        <BrandingPanel
+          key={`${settings.brand_name}-${settings.logo_image}-${settings.theme}-${settings.theme_primary}-${settings.theme_accent}-${settings.theme_background}-${settings.glass}`}
+          settings={settings}
+          token={token}
+          busy={busy}
+          onSaved={async () => {
+            await Promise.all([load(), refresh()]);
+          }}
+        />
       )}
       {tab === "Banners" && settings && (
         <form className="panel stack-form" onSubmit={editSettings}>

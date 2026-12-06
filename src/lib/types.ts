@@ -47,6 +47,16 @@ export type Settings = {
   instagram: string;
   facebook: string;
   delivery_note: string;
+  // Branding
+  brand_name?: string;
+  brand_tagline?: string;
+  logo_image?: string;
+  theme?: string;
+  // Custom theme colours (used when theme === "custom")
+  theme_primary?: string;
+  theme_accent?: string;
+  theme_background?: string;
+  glass?: boolean;
 };
 export type OrderLine = {
   id: number;
@@ -81,7 +91,9 @@ export type Message = {
   body: string;
   created_at: string;
 };
-export const money = (v: number) => `AED ${Number(v).toFixed(2)}`;
+// Prices are stored in AED. `money()` renders them in the visitor's chosen
+// currency (re-exported from the currency module so every call site updates).
+export { money } from "./currency";
 export const dateLabel = (v: string) =>
   new Date(v).toLocaleDateString("en-GB", {
     day: "numeric",

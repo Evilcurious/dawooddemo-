@@ -19,7 +19,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useStore } from "../contexts/StoreContext";
-import { Brand, Overlay, Eyebrow, Botanical } from "./UI";
+import { Brand, Overlay, Eyebrow, Botanical, CurrencySwitcher } from "./UI";
 import { api, getError, money } from "../lib/types";
 import { CartDrawer } from "../pages/Cart";
 import { QuickView } from "./Product";
@@ -98,6 +98,7 @@ export function Header() {
             <NavLink to="/contact">Contact</NavLink>
           </nav>
           <div className="nav-actions">
+            <CurrencySwitcher />
             <button
               className="icon-btn"
               aria-label="Search products"
@@ -212,6 +213,10 @@ function MobileMenu() {
       onClose={() => setOverlay(null)}
     >
       <Brand />
+      <div className="menu-currency">
+        <span>Currency</span>
+        <CurrencySwitcher />
+      </div>
       <div className="menu-links">
         {[
           ["Home", "/"],

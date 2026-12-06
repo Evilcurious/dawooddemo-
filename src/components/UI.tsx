@@ -1,5 +1,7 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useCurrency, formatMoney, CURRENCIES } from "../lib/currency";
+import { useStore } from "../contexts/StoreContext";
 import {
   ArrowRight,
   Leaf,
@@ -11,25 +13,104 @@ import {
   ShoppingBasket,
 } from "lucide-react";
 export function Brand({ light = false }: { light?: boolean }) {
+  const { settings } = useStore();
+  const name = settings?.brand_name?.trim() || "Dijla Ravi";
+  const tagline =
+    settings?.brand_tagline?.trim() || "FOODSTUFF TRADING LLC";
+  const logo = settings?.logo_image?.trim() || "/images/logo.webp";
   return (
     <Link
       to="/"
       className={`brand ${light ? "brand-light" : ""}`}
-      aria-label="Dijla Ravi home"
+      aria-label={`${name} home`}
     >
-      <img
-        src="/images/brand-seal.webp"
-        alt="Dijla Ravi brand seal"
-        width="60"
-        height="60"
-      />
+      <img src={logo} alt={`${name} logo`} width="60" height="60" />
       <span>
-        <b>Dijla Ravi</b>
-        <small>FOODSTUFF TRADING LLC</small>
+        <b>{name}</b>
+        <small>{tagline}</small>
       </span>
     </Link>
   );
 }
+
+/* ------------------------------------------------------------ currency */
+
+/**
+ * Public currency switcher. Changes display only — every order is recorded in
+ * AED server-side, so this cannot alter what a customer is charged.
+ */
+export function CurrencySwitcher({ compact = false }: { compact?: boolean }) {
+  const { code, currency, setCurrency } = useCurrency();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <div className={`currency-select ${compact ? "compact" : ""}`} ref={ref}>
+      <button
+        type="button"
+        className="currency-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Currency: ${currency.label}. Change currency`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>{currency.code}</span>
+        <ChevronRight size={13} className="currency-caret" />
+      </button>
+      {open && (
+        <ul className="currency-menu" role="listbox" aria-label="Currency">
+          {CURRENCIES.map((c) => (
+            <li key={c.code}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={c.code === code}
+                className={c.code === code ? "active" : ""}
+                onClick={() => {
+                  setCurrency(c.code);
+                  setOpen(false);
+                }}
+              >
+                <b>{c.symbol}</b>
+                <span>
+                  {c.code}
+                  <small>{c.label}</small>
+                </span>
+              </button>
+            </li>
+          ))}
+          <li className="currency-note">
+            Prices are shown in your chosen currency. Orders are recorded in AED.
+          </li>
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Small "≈ AED 100.00" caption used next to converted totals. */
+export function PriceNote({ aed }: { aed: number }) {
+  const { code } = useCurrency();
+  if (code === "AED") return null;
+  return (
+    <small className="price-note">
+      charged as {formatMoney(aed, "AED")}
+    </small>
+  );
+}
+
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <div className="eyebrow">

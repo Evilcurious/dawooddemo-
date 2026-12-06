@@ -28,6 +28,10 @@
   --text: #252b25;
   --border: #e8e9e1;
   --muted: #6b7066;
+  --glass-fill: rgba(255, 255, 255, 0.62);
+  --glass-blur: 16px;
+  --glass-shadow: 0 18px 40px rgba(20, 45, 32, 0.08);
+  --radius: 12px;
   --serif: "Playfair Display", Georgia, serif;
   --sans: Inter, Arial, sans-serif;
   font-family: var(--sans);
@@ -43,6 +47,12 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, color-mix(in srgb, var(--leaf) 14%, transparent), transparent 58%),
+    var(--cream);
+  background-attachment: fixed;
+  transition: background-color 0.35s;
 }
 button,
 a,
@@ -123,8 +133,8 @@ svg {
   flex-shrink: 0;
 }
 ::selection {
-  background: #e3e9d9;
-  color: var(--forest);
+  background: color-mix(in srgb, var(--leaf) 35%, transparent);
+  color: var(--text);
 }
 .container {
   width: calc(100% - 11.6%);
@@ -345,7 +355,7 @@ svg {
   letter-spacing: 0.205em;
   line-height: 1.5;
   margin-top: 6px;
-  color: #53704c;
+  color: color-mix(in srgb, var(--forest) 62%, var(--muted));
 }
 .desktop-nav {
   display: flex;
@@ -409,7 +419,7 @@ svg {
 .cart-trigger {
   height: 36px;
   border: 1px solid #c6cfc1;
-  background: #fafbf6;
+  background: color-mix(in srgb, var(--cream) 88%, white);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -440,7 +450,7 @@ svg {
   top: 72px;
   left: -18px;
   z-index: 3;
-  background: white;
+  background: color-mix(in srgb, var(--cream) 92%, white);
   border: 1px solid var(--border);
   padding: 8px;
   min-width: 200px;
@@ -719,7 +729,7 @@ svg {
 }
 .picks-section {
   padding: 40px 0 46px;
-  background: #f9f9f4;
+  background: color-mix(in srgb, var(--cream) 94%, white);
   border-block: 1px solid var(--border);
   scroll-margin-top: 82px;
 }
@@ -733,7 +743,7 @@ svg {
   border: 1px solid var(--border);
   border-radius: 9px;
   overflow: hidden;
-  background: white;
+  background: color-mix(in srgb, var(--cream) 94%, white);
   transition:
     box-shadow 0.25s,
     border 0.25s;
@@ -850,7 +860,7 @@ del {
   gap: 4px;
   padding: 6px 9px;
   min-height: 32px;
-  background: #f5f7f0;
+  background: color-mix(in srgb, var(--cream) 88%, var(--leaf));
   border: 1px solid #c8d3bd;
   color: var(--forest);
   border-radius: 5px;
@@ -1024,9 +1034,9 @@ del {
 .newsletter-form form {
   display: flex;
   align-items: center;
-  border: 1px solid #cdd6c4;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
+  background: color-mix(in srgb, var(--cream) 94%, white);
   padding: 5px;
   gap: 8px;
 }
@@ -1071,7 +1081,7 @@ del {
   color: var(--forest);
 }
 footer {
-  background: #fbfbf7;
+  background: color-mix(in srgb, var(--cream) 96%, white);
   border-top: 1px solid var(--border);
 }
 .footer-grid {
@@ -1427,7 +1437,7 @@ input[type="radio"] {
 }
 .overlay-panel {
   position: relative;
-  background: #fff;
+  background: color-mix(in srgb, var(--cream) 96%, white);
   width: 100%;
   max-width: 460px;
   max-height: calc(100dvh - 50px);
@@ -3814,4 +3824,394 @@ textarea {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   Glass surfaces + theming
+   The palette lives in CSS custom properties (see src/lib/theme.ts). Every
+   panel below stays readable in light and dark themes; `--glass-fill` is
+   computed per theme, and data-glass="off" falls back to solid surfaces.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  transition: color 0.3s;
+}
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+:root[data-glass="on"] .header {
+  background: color-mix(in srgb, var(--glass-fill) 88%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: saturate(150%) blur(var(--glass-blur));
+  -webkit-backdrop-filter: saturate(150%) blur(var(--glass-blur));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+:root[data-glass="off"] .header {
+  background: var(--cream);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--border);
+}
+:root[data-glass="on"] .panel,
+:root[data-glass="on"] .order-summary,
+:root[data-glass="on"] .auth-card,
+:root[data-glass="on"] .admin-tabs,
+:root[data-glass="on"] .theme-swatch,
+:root[data-glass="on"] .stat-card,
+:root[data-glass="on"] .info-box,
+:root[data-glass="on"] .product-card,
+:root[data-glass="on"] .category-card {
+  background: var(--glass-fill);
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  backdrop-filter: saturate(140%) blur(var(--glass-blur));
+  -webkit-backdrop-filter: saturate(140%) blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+}
+:root[data-glass="on"] .category-card.sage {
+  background: color-mix(in srgb, var(--glass-fill) 82%, var(--leaf));
+}
+:root[data-glass="on"] .category-card {
+  background: color-mix(in srgb, var(--glass-fill) 80%, var(--gold));
+}
+:root[data-glass="off"] .panel,
+:root[data-glass="off"] .product-card {
+  background: color-mix(in srgb, var(--cream) 96%, white);
+}
+:root[data-glass="on"] .drawer .overlay-panel,
+:root[data-glass="on"] .overlay-panel,
+:root[data-glass="on"] .editor-dialog .overlay-panel,
+:root[data-glass="on"] .search-dialog .overlay-panel {
+  background: color-mix(in srgb, var(--glass-fill) 94%, transparent);
+  backdrop-filter: saturate(150%) blur(22px);
+  -webkit-backdrop-filter: saturate(150%) blur(22px);
+}
+:root[data-glass="on"] .mobile-cart-bar,
+:root[data-glass="on"] .footer {
+  background: color-mix(in srgb, var(--glass-fill) 86%, transparent);
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+}
+:root[data-glass="on"] .currency-menu {
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+/* Theme-aware text + accents that used to be hard-coded green */
+:root[data-scheme="dark"] .footer,
+:root[data-scheme="dark"] .footer a {
+  color: var(--text);
+}
+:root[data-scheme="dark"] .announcement {
+  background: color-mix(in srgb, var(--forest) 88%, black);
+  color: var(--cream);
+}
+:root[data-scheme="dark"] .btn-outline {
+  border-color: color-mix(in srgb, var(--border) 90%, var(--text));
+  color: var(--text);
+}
+:root[data-scheme="dark"] input,
+:root[data-scheme="dark"] select,
+:root[data-scheme="dark"] textarea {
+  background: color-mix(in srgb, var(--cream) 82%, white 6%);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ------------------------------------------------------- currency switch */
+.currency-select {
+  position: relative;
+  z-index: 40;
+}
+.currency-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, var(--forest));
+  background: color-mix(in srgb, var(--glass-fill) 70%, transparent);
+  color: var(--forest);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.currency-trigger:hover {
+  border-color: var(--leaf);
+}
+.currency-caret {
+  transform: rotate(90deg);
+  opacity: 0.7;
+}
+.currency-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 226px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 20px 46px rgba(18, 38, 27, 0.16);
+  animation: appear 0.16s ease-out;
+}
+.currency-menu li {
+  margin: 0;
+}
+.currency-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+.currency-menu button:hover,
+.currency-menu button:focus-visible {
+  background: color-mix(in srgb, var(--leaf) 16%, transparent);
+}
+.currency-menu button.active {
+  background: color-mix(in srgb, var(--forest) 12%, transparent);
+}
+.currency-menu b {
+  font: 600 14px/1 var(--sans);
+  min-width: 34px;
+  color: var(--forest);
+}
+.currency-menu span {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 600;
+}
+.currency-menu small {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.currency-note {
+  padding: 8px 11px 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.menu-currency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.price-note {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------- branding UI */
+.branding-logo-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.branding-logo-preview {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--cream) 70%, white);
+  padding: 6px;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.theme-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+.theme-swatch:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(18, 38, 27, 0.1);
+}
+.theme-swatch.active {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--forest) 32%, transparent);
+}
+.theme-swatch b {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 12.5px/1.3 var(--sans);
+  color: var(--forest);
+}
+.theme-swatch small {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.theme-preview {
+  display: flex;
+  gap: 5px;
+  height: 46px;
+  align-items: flex-end;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+}
+.theme-preview i {
+  display: block;
+  height: 18px;
+  flex: 1;
+  border-radius: 4px;
+  opacity: 0.92;
+}
+.custom-theme {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  margin-top: 6px;
+}
+.color-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.color-input input[type="color"] {
+  width: 46px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+}
+.color-input input[type="text"],
+.color-input input:not([type]) {
+  flex: 1;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+.rate-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.rate-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.rate-list li b {
+  color: var(--forest);
+  min-width: 42px;
+}
+.rate-list li span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .currency-select:not(.compact) .currency-trigger span {
+    display: inline;
+  }
+  .theme-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .branding-logo-row {
+    flex-direction: column;
+  }
+}
+
+/* --------------------------------------------------- theme fidelity extras */
+/* Surfaces that were pinned to white/cream now follow the active palette. */
+:root[data-scheme="dark"] .nav-dropdown,
+:root[data-scheme="dark"] .overlay-panel,
+:root[data-scheme="dark"] .product-card,
+:root[data-scheme="dark"] .panel,
+:root[data-scheme="dark"] .auth-card,
+:root[data-scheme="dark"] .card {
+  color: var(--text);
+}
+:root[data-scheme="dark"] .hero {
+  border-bottom-color: var(--border);
+}
+:root[data-scheme="dark"] .hero:before {
+  background: radial-gradient(ellipse at 35% 40%, rgba(255, 255, 255, 0.05), transparent 65%);
+}
+:root[data-scheme="dark"] .picks-section,
+:root[data-scheme="dark"] footer {
+  border-color: var(--border);
+}
+:root[data-scheme="dark"] .product-photo {
+  background: color-mix(in srgb, var(--cream) 80%, white 8%);
+}
+:root[data-scheme="dark"] .eyebrow,
+:root[data-scheme="dark"] .muted,
+:root[data-scheme="dark"] .footer-grid > div > a:not(.brand),
+:root[data-scheme="dark"] .payment-note {
+  color: var(--muted);
+}
+:root[data-scheme="dark"] .footer-grid > div > h4,
+:root[data-scheme="dark"] .btn-outline:hover {
+  color: var(--text);
+}
+:root[data-scheme="dark"] .btn {
+  color: var(--cream);
+}
+:root[data-scheme="dark"] .btn-outline {
+  background: transparent;
+}
+:root[data-scheme="dark"] .icon-btn:hover,
+:root[data-scheme="dark"] .cart-trigger:hover {
+  background: color-mix(in srgb, var(--leaf) 18%, transparent);
+}
+:root[data-scheme="dark"] .toast {
+  background: color-mix(in srgb, var(--cream) 70%, white 12%);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+/* Keep the logo readable on dark themes without a white box. */
+:root[data-scheme="dark"] .brand img {
+  background: transparent;
+}
+.brand small,
+.footer-brand small {
+  color: color-mix(in srgb, var(--forest) 62%, var(--muted));
+}
+/* The admin dashboard inherits the same palette. */
+.admin-tabs a.active,
+.admin-tabs button.active {
+  color: var(--forest);
 }
