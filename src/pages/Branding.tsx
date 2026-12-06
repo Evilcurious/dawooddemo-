@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Upload, RotateCcw, Sparkles } from "lucide-react";
 import { useStore } from "../contexts/StoreContext";
 import { api, getError, type Settings } from "../lib/types";
-import { THEMES, themeVars, type ThemeId } from "../lib/theme";
+import { THEMES, themeVars, applyBranding, type ThemeId } from "../lib/theme";
 import { CURRENCIES } from "../lib/currency";
 
 type Props = {
@@ -47,6 +47,12 @@ export function BrandingPanel({ settings, token, busy, onSaved }: Props) {
   );
   const [glass, setGlass] = useState(settings.glass !== false);
   const [uploading, setUploading] = useState(false);
+  // Leaving the tab without saving must not leave the site previewing a theme.
+  const saved = useRef(settings);
+  useEffect(() => {
+    saved.current = settings;
+  }, [settings]);
+  useEffect(() => () => applyBranding(saved.current), []);
 
   // Live preview: repaint CSS variables while the admin is choosing.
   useEffect(() => {
