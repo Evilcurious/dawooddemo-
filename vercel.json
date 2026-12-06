@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/product/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/order/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:page([a-z0-9-]+)",
+      "destination": "/index.html"
+    }
+  ]
+}
