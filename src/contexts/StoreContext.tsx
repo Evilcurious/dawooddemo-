@@ -15,7 +15,7 @@ import {
   type Settings,
   type Review,
 } from "../lib/types";
-import supabase from "../lib/supabase";
+import supabase, { supabaseConfigured } from "../lib/supabase";
 type Catalog = {
   bestSellerIds: number[];
   products: Product[];
@@ -114,6 +114,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (!document.hidden) void refresh();
       }, 200);
     };
+    if (!supabaseConfigured)
+      return () => window.removeEventListener("focus", onFocus);
     const stream = supabase
       .channel("dijla-catalogue-updates")
       .on(

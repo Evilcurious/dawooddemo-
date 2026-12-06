@@ -1,4 +1,7 @@
-import supabase from "./db-client.js";
+import supabase, {
+  databaseConfigured,
+  databaseError,
+} from "./db-client.js";
 import {
   cors,
   admin,
@@ -9,6 +12,8 @@ import {
 } from "../lib/store-server.js";
 export default async function handler(req, res) {
   if (cors(req, res)) return;
+  if (!databaseConfigured)
+    return res.status(503).json({ error: databaseError });
   try {
     await admin(req);
     if (req.method !== "POST") fail("Method not allowed", 405);
