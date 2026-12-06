@@ -32,6 +32,27 @@ listed in `dr_admins`; change the password from `/account` after first sign-in).
 Without step 3 the site still renders, but the API returns HTTP 503 with this
 checklist instead of a catalog.
 
+## Branding, themes and currency
+
+Everything visual is editable from **Store admin → Branding** (no redeploy):
+
+| Setting | Stored in | Effect |
+| --- | --- | --- |
+| Business name, tagline | `dr_store.config.brand_name` / `brand_tagline` | Header, footer, mobile menu, browser tab |
+| Logo | `dr_store.config.logo_image` | Upload to the `produce-images` bucket or paste `/images/…` |
+| Theme | `dr_store.config.theme` | One of `heritage`, `sage`, `midnight`, `terracotta`, `ocean`, `blush`, `monochrome`, or `custom` |
+| Custom colours | `theme_primary`, `theme_accent`, `theme_background` | Hex values; text contrast is corrected automatically |
+| Glass effect | `dr_store.config.glass` | Frosted panels/header/drawers, or flat surfaces |
+
+Themes are CSS custom properties applied to `<html>` (`src/lib/theme.ts`), so a
+switch re-skins the live site for every visitor immediately. The default logo
+lives at `public/images/logo.webp` (`logo-160.webp` is used for the favicon).
+
+**Currency switcher** (`src/lib/currency.ts`): visitors can display prices in
+AED, PKR, USD or GBP from the header. Prices, delivery fees and orders are
+always stored in AED — the switcher is a display conversion using the static
+rates in `CURRENCIES`. Update the PKR rate there when it drifts.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
