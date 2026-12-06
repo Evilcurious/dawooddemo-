@@ -868,8 +868,8 @@ del {
   font-weight: 600;
 }
 .add-small:hover {
-  background: var(--forest);
-  color: white;
+  background: color-mix(in srgb, var(--forest) 82%, transparent);
+  color: color-mix(in srgb, var(--gold) 18%, #fffdf5);
 }
 .promise-section {
   padding: 52px 0;
@@ -4261,4 +4261,483 @@ textarea {
 :root[data-scheme="dark"] .brand small,
 :root[data-scheme="dark"] .footer-brand small {
   color: var(--muted);
+}
+
+/* ==========================================================================
+   Liquid glass buttons + gold highlights
+   Inspired by Apple's "liquid glass": every button is a translucent lens with
+   a specular top edge, an inner refracted highlight, and a sheen that sweeps
+   on hover. Implemented with layered gradients + backdrop-filter so there is
+   no image payload and it works on any theme.
+   ========================================================================== */
+:root {
+  /* Gold ramp, overridable per theme via --gold. */
+  --gold-ink: color-mix(in srgb, var(--gold) 78%, #6b4a05);
+  --gold-soft: color-mix(in srgb, var(--gold) 26%, transparent);
+  --gold-line: color-mix(in srgb, var(--gold) 55%, var(--border));
+  --glass-line: color-mix(in srgb, var(--border) 80%, white 20%);
+  --liquid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* One shared lens recipe. Applied through .lg (or the selectors below). */
+.lg,
+.btn,
+.btn-outline,
+.btn-cream,
+.add-small,
+.icon-btn,
+.cart-trigger,
+.quick-view,
+.filter-pills a,
+.upload-control,
+.currency-trigger,
+.theme-swatch,
+.admin-tabs button,
+.admin-tabs a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 42%, transparent) 0%,
+      color-mix(in srgb, white 10%, transparent) 42%,
+      color-mix(in srgb, var(--forest) 4%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--glass-fill) 72%, transparent);
+  border: 1px solid color-mix(in srgb, white 46%, var(--glass-line, var(--border)));
+  color: var(--forest);
+  backdrop-filter: blur(14px) saturate(175%);
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 68%, transparent) inset,
+    0 -1px 1px color-mix(in srgb, var(--forest) 12%, transparent) inset,
+    0 6px 18px -8px color-mix(in srgb, var(--forest) 38%, transparent);
+  transition:
+    transform 0.32s var(--liquid-ease),
+    box-shadow 0.32s var(--liquid-ease),
+    background-color 0.32s var(--liquid-ease),
+    border-color 0.32s var(--liquid-ease),
+    color 0.24s linear;
+}
+/* The travelling specular sheen. Sits under the label via z-index -1. */
+.lg:before,
+.btn:before,
+.btn-outline:before,
+.btn-cream:before,
+.add-small:before,
+.icon-btn:before,
+.cart-trigger:before,
+.quick-view:before,
+.filter-pills a:before,
+.upload-control:before,
+.currency-trigger:before,
+.admin-tabs button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60% -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, white 62%, transparent) 0%,
+    color-mix(in srgb, white 12%, transparent) 38%,
+    transparent 62%
+  );
+  opacity: 0.75;
+  transform: translateY(-12%) scale(0.9);
+  transition:
+    transform 0.55s var(--liquid-ease),
+    opacity 0.4s var(--liquid-ease);
+  pointer-events: none;
+}
+/* Hover: the lens tilts, the sheen slides down and gold rims the edge. */
+.lg:hover:not(:disabled),
+.btn:hover:not(:disabled),
+.btn-outline:hover:not(:disabled),
+.btn-cream:hover:not(:disabled),
+.add-small:hover:not(:disabled),
+.icon-btn:hover:not(:disabled),
+.cart-trigger:hover:not(:disabled),
+.quick-view:hover:not(:disabled),
+.filter-pills a:hover:not(.selected),
+.upload-control:hover,
+.currency-trigger:hover,
+.admin-tabs button:hover:not(.active) {
+  transform: translateY(-1.5px);
+  border-color: var(--gold-line);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 80%, transparent) inset,
+    0 -1px 1px color-mix(in srgb, var(--forest) 14%, transparent) inset,
+    0 14px 30px -14px color-mix(in srgb, var(--forest) 46%, transparent),
+    0 0 0 1px var(--gold-soft);
+}
+.lg:hover:not(:disabled):before,
+.btn:hover:not(:disabled):before,
+.btn-outline:hover:not(:disabled):before,
+.btn-cream:hover:not(:disabled):before,
+.add-small:hover:not(:disabled):before,
+.icon-btn:hover:not(:disabled):before,
+.cart-trigger:hover:not(:disabled):before,
+.quick-view:hover:not(:disabled):before,
+.filter-pills a:hover:not(.selected):before,
+.upload-control:hover:before,
+.currency-trigger:hover:before {
+  transform: translateY(6%) scale(1.08);
+  opacity: 0.95;
+}
+.lg:active:not(:disabled),
+.btn:active:not(:disabled),
+.btn-outline:active:not(:disabled),
+.btn-cream:active:not(:disabled),
+.add-small:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.cart-trigger:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--forest) 26%, transparent) inset,
+    0 2px 8px -4px color-mix(in srgb, var(--forest) 32%, transparent);
+}
+/* Primary action: a gold-tinted glass lens instead of a flat green block. */
+.btn {
+  min-height: 48px;
+  border-color: color-mix(in srgb, var(--gold) 48%, white 22%);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 34%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 16%, transparent) 46%,
+      color-mix(in srgb, var(--forest) 58%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--forest) 74%, transparent);
+  color: color-mix(in srgb, var(--gold) 18%, #fffdf5);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--forest) 55%, transparent);
+}
+.btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--gold) 78%, white 14%);
+  color: #fffdf5;
+}
+.btn:before {
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    color-mix(in srgb, white 58%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 22%, transparent) 40%,
+    transparent 66%
+  );
+}
+/* Secondary action: clear glass with a gold hairline. */
+.btn-outline {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 44%, transparent) 0%,
+      color-mix(in srgb, white 8%, transparent) 55%,
+      color-mix(in srgb, var(--gold) 12%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--glass-fill) 66%, transparent);
+  border-color: var(--gold-line);
+  color: color-mix(in srgb, var(--forest) 88%, var(--gold-ink));
+}
+.btn-outline:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 52%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 20%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--glass-fill) 74%, transparent);
+  color: var(--forest);
+}
+.btn-cream {
+  border-color: var(--gold-line);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 56%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 20%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--cream) 72%, transparent);
+  color: var(--forest);
+}
+/* Compact pills and icon buttons get a tighter radius/shadow. */
+.icon-btn,
+.cart-trigger,
+.quick-view,
+.add-small,
+.filter-pills a,
+.currency-trigger {
+  border-radius: 999px;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 62%, transparent) inset,
+    0 4px 12px -8px color-mix(in srgb, var(--forest) 42%, transparent);
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-color: color-mix(in srgb, white 40%, var(--border));
+  color: var(--forest);
+}
+.icon-btn:hover {
+  color: color-mix(in srgb, var(--forest) 80%, var(--gold-ink));
+}
+.add-small {
+  color: color-mix(in srgb, var(--forest) 88%, var(--gold-ink));
+  border-color: var(--gold-line);
+}
+.add-small:hover:not(:disabled) {
+  color: var(--forest);
+}
+.quick-view {
+  border-color: color-mix(in srgb, var(--gold) 42%, transparent);
+  animation: lg-drop 0.28s var(--liquid-ease);
+}
+@keyframes lg-drop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    filter: blur(2px);
+  }
+}
+/* Icons inside buttons keep their stroke crisp above the sheen. */
+.btn svg,
+.btn-outline svg,
+.btn-cream svg,
+.add-small svg,
+.cart-trigger svg {
+  position: relative;
+  z-index: 1;
+}
+.filter-pills a.selected {
+  border-color: color-mix(in srgb, var(--gold) 70%, white 16%);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 30%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 24%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--forest) 76%, transparent);
+  color: color-mix(in srgb, var(--gold) 20%, #fffdf5);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 46%, transparent) inset,
+    0 10px 22px -14px color-mix(in srgb, var(--forest) 60%, transparent);
+}
+.upload-control {
+  border-style: dashed;
+  border-color: var(--gold-line);
+  color: var(--forest);
+}
+.cart-trigger b {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--gold) 92%, white 8%),
+    color-mix(in srgb, var(--gold) 68%, #7a5a12)
+  );
+  color: color-mix(in srgb, #2a1f05 88%, var(--forest));
+  box-shadow: 0 1px 0 color-mix(in srgb, white 55%, transparent) inset;
+}
+/* Glass on/off: when the admin disables glass, buttons fall back to solid. */
+:root[data-glass="off"] .btn,
+:root[data-glass="off"] .btn-outline,
+:root[data-glass="off"] .btn-cream,
+:root[data-glass="off"] .add-small,
+:root[data-glass="off"] .icon-btn,
+:root[data-glass="off"] .cart-trigger,
+:root[data-glass="off"] .quick-view,
+:root[data-glass="off"] .filter-pills a,
+:root[data-glass="off"] .currency-trigger {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root[data-glass="off"] .btn-outline,
+:root[data-glass="off"] .btn-cream,
+:root[data-glass="off"] .add-small,
+:root[data-glass="off"] .icon-btn,
+:root[data-glass="off"] .cart-trigger,
+:root[data-glass="off"] .currency-trigger {
+  background: color-mix(in srgb, var(--cream) 94%, white);
+}
+:root[data-scheme="dark"] .btn,
+:root[data-scheme="dark"] .btn-outline,
+:root[data-scheme="dark"] .btn-cream,
+:root[data-scheme="dark"] .add-small,
+:root[data-scheme="dark"] .icon-btn,
+:root[data-scheme="dark"] .cart-trigger,
+:root[data-scheme="dark"] .quick-view,
+:root[data-scheme="dark"] .filter-pills a,
+:root[data-scheme="dark"] .currency-trigger,
+:root[data-scheme="dark"] .upload-control {
+  border-color: color-mix(in srgb, var(--gold) 32%, var(--border));
+  color: color-mix(in srgb, var(--gold) 34%, var(--text));
+}
+:root[data-scheme="dark"] .btn {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 16%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 18%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--forest) 22%, transparent);
+  color: color-mix(in srgb, var(--gold) 20%, #fffdf5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg,
+  .btn,
+  .btn-outline,
+  .btn-cream,
+  .add-small,
+  .icon-btn,
+  .cart-trigger,
+  .quick-view,
+  .filter-pills a,
+  .currency-trigger {
+    transition: color 0.2s linear, border-color 0.2s linear;
+  }
+  .lg:before,
+  .btn:before,
+  .btn-outline:before,
+  .btn-cream:before,
+  .add-small:before,
+  .icon-btn:before,
+  .cart-trigger:before,
+  .quick-view:before,
+  .filter-pills a:before {
+    display: none;
+  }
+}
+
+/* Nav links get a glass lozenge behind them on hover instead of a flat tint. */
+.desktop-nav > a,
+.desktop-nav .shop-link > a {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  z-index: 1;
+  transition: color 0.24s linear;
+}
+.desktop-nav > a:before,
+.desktop-nav .shop-link > a:before {
+  content: "";
+  position: absolute;
+  inset: -7px -12px;
+  z-index: -1;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 40%, transparent),
+      color-mix(in srgb, var(--gold) 14%, transparent)
+    ),
+    color-mix(in srgb, var(--glass-fill) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, white 60%, transparent) inset;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.26s var(--liquid-ease),
+    transform 0.26s var(--liquid-ease);
+  pointer-events: none;
+}
+.desktop-nav > a:hover:before,
+.desktop-nav > a.active:before,
+.desktop-nav .shop-link > a:hover:before,
+.desktop-nav .shop-link > a.active:before {
+  opacity: 1;
+  transform: none;
+}
+.desktop-nav > a:hover,
+.desktop-nav .shop-link > a:hover {
+  color: color-mix(in srgb, var(--forest) 82%, var(--gold-ink));
+}
+
+/* ------------------------------------------------------- gold highlights */
+/* Eyebrows, kickers, index numbers and the hero verb: the small type that
+   tells you where you are. Gold, with a soft glow so it reads as the accent. */
+.eyebrow,
+.hero-kicker,
+.category-index,
+.product-cat {
+  color: var(--gold-ink);
+}
+.eyebrow > span,
+.category-index span {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--gold) 90%, white 10%),
+    color-mix(in srgb, var(--gold) 45%, transparent)
+  );
+}
+.hero h1 em,
+.about-layout h1 em {
+  color: var(--gold-ink);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--gold) 84%, #7a5a12) 0%,
+    color-mix(in srgb, var(--gold) 96%, white 4%) 46%,
+    color-mix(in srgb, var(--gold) 74%, #7a5a12) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-notes {
+  color: color-mix(in srgb, var(--forest) 62%, var(--muted));
+}
+.hero-notes svg {
+  color: var(--gold-ink);
+}
+/* Prices are the number people actually scan — gold, but dark enough to read. */
+.price-row strong,
+.product-detail .price,
+.detail-price strong {
+  color: color-mix(in srgb, var(--gold-ink) 88%, var(--forest));
+}
+/* Saving badge and the "selected" pills read as gold glass. */
+.discount,
+.save-badge {
+  color: color-mix(in srgb, var(--gold-ink) 92%, var(--forest));
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 46%, transparent),
+      color-mix(in srgb, var(--gold) 26%, transparent)
+    ),
+    color-mix(in srgb, var(--cream) 66%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, white 18%);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 1px 0 color-mix(in srgb, white 65%, transparent) inset;
+}
+/* Link-style CTAs pick up a gold underline on hover. */
+.text-link {
+  transition: color 0.2s linear;
+}
+.text-link:hover {
+  color: var(--gold-ink);
+}
+.category-cta {
+  border-bottom-color: var(--gold-line);
+}
+.announcement a {
+  color: color-mix(in srgb, var(--gold) 74%, #fffdf5);
+}
+.rate-list li b,
+.currency-menu button.active b {
+  color: var(--gold-ink);
+}
+:root[data-scheme="dark"] .eyebrow,
+:root[data-scheme="dark"] .hero-kicker,
+:root[data-scheme="dark"] .category-index,
+:root[data-scheme="dark"] .product-cat,
+:root[data-scheme="dark"] .text-link:hover {
+  color: color-mix(in srgb, var(--gold) 82%, white 18%);
+}
+:root[data-scheme="dark"] .price-row strong,
+:root[data-scheme="dark"] .discount,
+:root[data-scheme="dark"] .save-badge {
+  color: color-mix(in srgb, var(--gold) 76%, white 24%);
 }
