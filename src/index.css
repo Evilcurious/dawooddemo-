@@ -4741,3 +4741,106 @@ textarea {
 :root[data-scheme="dark"] .save-badge {
   color: color-mix(in srgb, var(--gold) 76%, white 24%);
 }
+
+/* ------------------------------------------------- gold hover ("cursor") */
+/* Pointing at any control turns it gold: a lit gold-glass lens with dark ink,
+   so the pointer state is unmistakable against the green/cream palette. */
+:root {
+  --gold-hover-ink: color-mix(in srgb, var(--forest) 72%, #241a03);
+}
+.btn:hover:not(:disabled),
+.btn-outline:hover:not(:disabled),
+.btn-cream:hover:not(:disabled),
+.add-small:hover:not(:disabled),
+.icon-btn:hover:not(:disabled),
+.cart-trigger:hover:not(:disabled),
+.quick-view:hover:not(:disabled),
+.currency-trigger:hover,
+.filter-pills a:hover:not(.selected),
+.upload-control:hover,
+.admin-tabs button:hover:not(.active),
+.admin-tabs a:hover:not(.active),
+.theme-swatch:hover {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, white 52%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 40%, transparent) 44%,
+      color-mix(in srgb, var(--gold) 72%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--gold) 82%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 88%, #8a6512);
+  color: var(--gold-hover-ink);
+  text-shadow: none;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 78%, transparent) inset,
+    0 -1px 1px color-mix(in srgb, #7a5a12 22%, transparent) inset,
+    0 12px 26px -12px color-mix(in srgb, var(--gold) 78%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--gold) 46%, transparent);
+}
+.btn:hover:not(:disabled):before,
+.btn-outline:hover:not(:disabled):before,
+.btn-cream:hover:not(:disabled):before,
+.add-small:hover:not(:disabled):before,
+.icon-btn:hover:not(:disabled):before,
+.cart-trigger:hover:not(:disabled):before,
+.quick-view:hover:not(:disabled):before,
+.currency-trigger:hover:before,
+.filter-pills a:hover:not(.selected):before {
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    color-mix(in srgb, white 72%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 30%, transparent) 42%,
+    transparent 68%
+  );
+  opacity: 1;
+}
+/* The counters and price deltas inside a gold button need to stay legible. */
+.cart-trigger:hover b {
+  background: color-mix(in srgb, var(--forest) 88%, #1b1300);
+  color: color-mix(in srgb, var(--gold) 70%, white 30%);
+  box-shadow: 0 1px 0 color-mix(in srgb, white 25%, transparent) inset;
+}
+.add-small:hover svg,
+.icon-btn:hover svg,
+.cart-trigger:hover svg,
+.quick-view:hover svg,
+.btn:hover svg,
+.btn-outline:hover svg,
+.btn-cream:hover svg {
+  color: inherit;
+  stroke: currentColor;
+}
+/* Gold hover stays gold on dark themes, just a touch deeper. */
+:root[data-scheme="dark"] .btn:hover:not(:disabled),
+:root[data-scheme="dark"] .btn-outline:hover:not(:disabled),
+:root[data-scheme="dark"] .btn-cream:hover:not(:disabled),
+:root[data-scheme="dark"] .add-small:hover:not(:disabled),
+:root[data-scheme="dark"] .icon-btn:hover:not(:disabled),
+:root[data-scheme="dark"] .cart-trigger:hover:not(:disabled),
+:root[data-scheme="dark"] .quick-view:hover:not(:disabled),
+:root[data-scheme="dark"] .currency-trigger:hover,
+:root[data-scheme="dark"] .filter-pills a:hover:not(.selected),
+:root[data-scheme="dark"] .upload-control:hover {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold) 92%, white 8%) 0%,
+      color-mix(in srgb, var(--gold) 74%, #5c4308) 100%
+    );
+  border-color: color-mix(in srgb, var(--gold) 94%, white 6%);
+  color: var(--gold-hover-ink);
+}
+/* Flat mode (glass off) keeps the same gold, just without the blur. */
+:root[data-glass="off"] .btn:hover:not(:disabled),
+:root[data-glass="off"] .btn-outline:hover:not(:disabled),
+:root[data-glass="off"] .btn-cream:hover:not(:disabled),
+:root[data-glass="off"] .add-small:hover:not(:disabled),
+:root[data-glass="off"] .icon-btn:hover:not(:disabled),
+:root[data-glass="off"] .cart-trigger:hover:not(:disabled),
+:root[data-glass="off"] .quick-view:hover:not(:disabled),
+:root[data-glass="off"] .currency-trigger:hover,
+:root[data-glass="off"] .filter-pills a:hover:not(.selected) {
+  background: var(--gold);
+  color: var(--gold-hover-ink);
+}
