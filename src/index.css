@@ -4871,174 +4871,271 @@ textarea {
 }
 
 /* ==========================================================================
-   Shop by Category — photo-led cards
-   Full-bleed photography with a glass copy panel, so the new fruit and
-   vegetable shots read at a glance. Pure CSS: one transform on hover, no
-   JS animation loop, no layout thrash (fixed aspect + decoded async images),
-   so it stays smooth on low-end phones.
+   Shop by Category — split cards (copy left, photo right)
+   Matches the reference: a cream / sage copy panel on the left, the produce
+   photograph on the right with a soft feathered seam. Motion is pure CSS and
+   composited only: the photo pushes in slightly, the card lifts with a gold
+   rim, the copy rail nudges right. No JS loop, fixed aspect = no layout shift.
    ========================================================================== */
 .category-grid {
   gap: 24px;
 }
+
 .category-card,
 .category-card.sage,
 .category-card.peach {
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: flex-end;
-  height: clamp(238px, 17.5vw, 310px);
+  align-items: center;
+  height: clamp(190px, 13.6vw, 232px);
   padding: 0;
-  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--border));
-  background: color-mix(in srgb, var(--cream) 72%, var(--forest));
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--border));
+  background: color-mix(in srgb, var(--cream) 88%, var(--gold));
   box-shadow:
-    0 1px 0 color-mix(in srgb, white 45%, transparent) inset,
-    0 16px 34px -22px color-mix(in srgb, var(--forest) 55%, transparent);
+    0 1px 0 color-mix(in srgb, white 50%, transparent) inset,
+    0 14px 30px -24px color-mix(in srgb, var(--forest) 50%, transparent);
   transition:
-    transform 0.4s var(--liquid-ease),
-    box-shadow 0.4s var(--liquid-ease),
-    border-color 0.3s linear;
+    transform 0.5s var(--liquid-ease),
+    box-shadow 0.5s var(--liquid-ease),
+    border-color 0.35s linear;
 }
-/* Photography fills the card; the copy floats over a soft cream scrim. */
-.category-image,
-.category-card .category-image {
+
+.category-card.sage {
+  background: color-mix(in srgb, var(--cream) 34%, #edf1e7);
+}
+
+/* Photo occupies the right ~54% and feathers into the copy panel. */
+.category-card .category-image,
+.category-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
   z-index: 0;
+  overflow: hidden;
   mix-blend-mode: normal;
-  mask-image: none;
-  -webkit-mask-image: none;
   background: #101710;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 70px,
+    #000 100%
+  );
+  mask-image: linear-gradient(to right, transparent 0, #000 70px, #000 100%);
 }
-.category-card .category-image img {
+
+.category-card .category-image img,
+.category-image img {
   display: block;
   position: absolute;
   inset: 0;
-  height: 100%;
   width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.005);
-  transition: transform 0.7s var(--liquid-ease);
+  transform: scale(1.002);
+  transition: transform 0.85s var(--liquid-ease);
   will-change: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
-/* No wash over the photo: only a faint bottom shade so the glass panel has
-   an edge to sit on. The image keeps its true colours and fills edge to edge. */
-.category-card .category-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 48%,
-    color-mix(in srgb, #0d1a10 10%, transparent) 76%,
-    color-mix(in srgb, #0d1a10 30%, transparent) 100%
-  );
-  pointer-events: none;
-}
-.category-card .category-copy {
+
+.category-card .category-copy,
+.category-copy {
   position: relative;
   z-index: 1;
-  max-width: min(58%, 340px);
-  margin: 0 0 16px 16px;
-  padding: 16px 20px 14px;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, white 64%, transparent) 0%,
-    color-mix(in srgb, var(--cream) 48%, transparent) 100%
-  );
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, white 72%, transparent) inset,
-    0 12px 26px -18px color-mix(in srgb, #0d1a10 60%, transparent);
+  align-self: center;
+  max-width: 50%;
+  margin: 0;
+  padding: 22px 30px 24px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: transform 0.5s var(--liquid-ease);
 }
-.category-card .category-copy h3 {
-  font-size: clamp(22px, 1.75vw, 28px);
-  color: var(--forest);
-  letter-spacing: -0.03em;
-}
-.category-card .category-copy > p {
-  color: color-mix(in srgb, var(--forest) 62%, var(--muted));
-  margin: 5px 0 10px;
-  font-size: 11px;
-}
+
 .category-card .category-index,
 .category-card.sage .category-index {
-  color: var(--gold-ink);
+  color: color-mix(in srgb, var(--gold-ink) 88%, var(--muted));
+  margin-bottom: 10px;
 }
-.category-card .category-cta {
-  color: color-mix(in srgb, var(--forest) 82%, var(--gold-ink));
-  border-bottom-color: var(--gold-line);
+.category-card .category-index span,
+.category-card.sage .category-index span {
+  background: var(--gold-line);
 }
-/* Hover: gentle lift, gold rim, image push-in. One composited transform. */
+
+.category-card .category-copy h3,
+.category-copy h3 {
+  font-size: clamp(26px, 2.1vw, 34px);
+  letter-spacing: -0.04em;
+  color: var(--forest);
+  line-height: 1.05;
+}
+
+.category-card .category-copy > p,
+.category-copy > p {
+  color: color-mix(in srgb, var(--forest) 58%, var(--muted));
+  margin: 8px 0 16px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  max-width: 24ch;
+}
+
+.category-card .category-cta,
+.category-cta {
+  color: var(--forest);
+  border-bottom-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  padding-bottom: 4px;
+  gap: 11px;
+  transition:
+    color 0.3s linear,
+    border-color 0.3s linear,
+    gap 0.4s var(--liquid-ease);
+}
+.category-card .category-cta svg {
+  transition: transform 0.45s var(--liquid-ease);
+}
+
+/* ---- Hover: lift + gold rim, photo push-in, copy rail slides in ---- */
 .category-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 62%, var(--border));
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 58%, var(--border));
   box-shadow:
     0 1px 0 color-mix(in srgb, white 55%, transparent) inset,
-    0 26px 48px -26px color-mix(in srgb, var(--forest) 58%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--gold) 26%, transparent);
+    0 22px 44px -26px color-mix(in srgb, var(--forest) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent);
 }
 .category-card:hover .category-image img {
-  transform: scale(1.055);
+  transform: scale(1.058);
+}
+.category-card:hover .category-copy {
+  transform: translateX(6px);
+}
+.category-card:hover .category-cta {
+  color: color-mix(in srgb, var(--gold-ink) 82%, var(--forest));
+  border-bottom-color: var(--gold);
+  gap: 15px;
+}
+.category-card:hover .category-cta svg {
+  transform: translateX(3px);
 }
 .category-card:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
   outline-offset: 3px;
 }
-:root[data-scheme="dark"] .category-card .category-copy {
-  border-color: color-mix(in srgb, var(--gold) 30%, var(--border));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #0b120c 76%, transparent) 0%,
-    color-mix(in srgb, #0b120c 88%, transparent) 100%
-  );
+.category-card:focus-visible .category-copy {
+  transform: translateX(6px);
 }
-:root[data-scheme="dark"] .category-card .category-copy h3 {
+
+/* ---- Dark theme ---- */
+:root[data-scheme="dark"] .category-card,
+:root[data-scheme="dark"] .category-card.peach {
+  background: color-mix(in srgb, #0b120c 88%, var(--gold));
+  border-color: color-mix(in srgb, var(--gold) 28%, var(--border));
+}
+:root[data-scheme="dark"] .category-card.sage {
+  background: color-mix(in srgb, #0b120c 84%, var(--leaf));
+}
+:root[data-scheme="dark"] .category-card .category-copy h3,
+:root[data-scheme="dark"] .category-card .category-cta {
   color: var(--cream);
 }
-:root[data-scheme="dark"] .category-card .category-copy > p,
-:root[data-scheme="dark"] .category-card .category-cta {
-  color: color-mix(in srgb, var(--cream) 84%, var(--leaf));
+:root[data-scheme="dark"] .category-card .category-copy > p {
+  color: color-mix(in srgb, var(--cream) 78%, var(--leaf));
 }
+/* ---- Tablet ---- */
 @media (max-width: 860px) {
+  .category-grid {
+    gap: 14px;
+  }
   .category-card {
-    height: clamp(210px, 42vw, 260px);
+    height: 190px;
   }
-  .category-card .category-copy {
-    max-width: calc(100% - 32px);
-    margin: 0 16px 14px;
-    padding: 14px 16px 12px;
+  .category-card .category-image,
+  .category-image {
+    width: 50%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 54px,
+      #000 100%
+    );
+    mask-image: linear-gradient(to right, transparent 0, #000 54px, #000 100%);
   }
-  .category-card .category-copy h3 {
-    font-size: 22px;
+  .category-card .category-copy,
+  .category-copy {
+    max-width: 50%;
+    padding: 16px 18px 18px;
+  }
+  .category-card .category-copy h3,
+  .category-copy h3 {
+    font-size: 24px;
+  }
+  .category-card .category-copy > p,
+  .category-copy > p {
+    font-size: 10.5px;
+    margin: 6px 0 12px;
   }
 }
+
+/* ---- Phone: single column, photo on the right third ---- */
 @media (max-width: 560px) {
   .category-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
   .category-card {
-    height: 220px;
+    height: 168px;
+  }
+  .category-card .category-image,
+  .category-image {
+    width: 46%;
+  }
+  .category-card .category-copy,
+  .category-copy {
+    max-width: 56%;
+    padding: 14px 14px 16px;
+  }
+  .category-card .category-copy h3,
+  .category-copy h3 {
+    font-size: 22px;
+  }
+  .category-card .category-copy > p,
+  .category-copy > p {
+    font-size: 10px;
+    margin: 5px 0 10px;
+    max-width: 18ch;
+  }
+  .category-card .category-cta,
+  .category-cta {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .category-card:hover .category-copy {
+    transform: none;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .category-card,
-  .category-card .category-image img {
+  .category-card .category-image img,
+  .category-card .category-copy {
     transition: none;
   }
-  .category-card:hover {
+  .category-card:hover,
+  .category-card:hover .category-copy {
     transform: none;
   }
 }
