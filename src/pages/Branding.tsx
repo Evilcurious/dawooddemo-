@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Upload, RotateCcw, Sparkles } from "lucide-react";
 import { useStore } from "../contexts/StoreContext";
 import { api, getError, type Settings } from "../lib/types";
-import { THEMES, themeVars, applyBranding, type ThemeId } from "../lib/theme";
+import { THEMES, applyBranding, type ThemeId } from "../lib/theme";
 import { CURRENCIES } from "../lib/currency";
 
 type Props = {
@@ -54,26 +54,17 @@ export function BrandingPanel({ settings, token, busy, onSaved }: Props) {
   }, [settings]);
   useEffect(() => () => applyBranding(saved.current), []);
 
-  // Live preview: repaint CSS variables while the admin is choosing.
+  // Live preview: repaint the whole palette (and light/dark scheme) while the
+  // admin is choosing, without saving anything yet.
   useEffect(() => {
-    const root = document.documentElement;
-    const vars = themeVars({
+    applyBranding({
+      ...saved.current,
       theme,
       theme_primary: primary,
       theme_accent: accent,
       theme_background: background,
-    } as Settings);
-    Object.entries({
-      "--forest": vars.forest,
-      "--leaf": vars.leaf,
-      "--cream": vars.cream,
-      "--gold": vars.gold,
-      "--text": vars.text,
-      "--border": vars.border,
-      "--muted": vars.muted,
-      "--glass-fill": vars.glass,
-    }).forEach(([k, v]) => root.style.setProperty(k, v));
-    root.dataset.glass = glass ? "on" : "off";
+      glass,
+    });
   }, [theme, primary, accent, background, glass]);
 
   const save = async () => {
