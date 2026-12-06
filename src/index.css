@@ -4907,55 +4907,71 @@ textarea {
   position: absolute;
   inset: 0;
   width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   z-index: 0;
   mix-blend-mode: normal;
   mask-image: none;
   -webkit-mask-image: none;
-  background: color-mix(in srgb, var(--cream) 60%, var(--forest));
+  background: #101710;
 }
 .category-card .category-image img {
+  display: block;
+  position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center;
   transform: scale(1.005);
   transition: transform 0.7s var(--liquid-ease);
   will-change: auto;
 }
-/* Scrim: cream at the left for text, easing to clear so the produce shows. */
+/* No wash over the photo: only a faint bottom shade so the glass panel has
+   an edge to sit on. The image keeps its true colours and fills edge to edge. */
 .category-card .category-image:after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--cream) 96%, transparent) 0%,
-      color-mix(in srgb, var(--cream) 88%, transparent) 34%,
-      color-mix(in srgb, var(--cream) 34%, transparent) 62%,
-      transparent 84%
-    ),
-    linear-gradient(
-      180deg,
-      transparent 55%,
-      color-mix(in srgb, var(--forest) 22%, transparent) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    transparent 48%,
+    color-mix(in srgb, #0d1a10 10%, transparent) 76%,
+    color-mix(in srgb, #0d1a10 30%, transparent) 100%
+  );
   pointer-events: none;
 }
 .category-card .category-copy {
   position: relative;
   z-index: 1;
-  max-width: 62%;
-  padding: 24px 28px;
+  max-width: min(58%, 340px);
+  margin: 0 0 16px 16px;
+  padding: 16px 20px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, white 64%, transparent) 0%,
+    color-mix(in srgb, var(--cream) 48%, transparent) 100%
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 72%, transparent) inset,
+    0 12px 26px -18px color-mix(in srgb, #0d1a10 60%, transparent);
 }
 .category-card .category-copy h3 {
-  font-size: clamp(26px, 2.1vw, 34px);
+  font-size: clamp(22px, 1.75vw, 28px);
   color: var(--forest);
-  text-shadow: 0 1px 0 color-mix(in srgb, white 55%, transparent);
+  letter-spacing: -0.03em;
 }
 .category-card .category-copy > p {
-  color: color-mix(in srgb, var(--forest) 56%, var(--muted));
-  margin: 7px 0 14px;
+  color: color-mix(in srgb, var(--forest) 62%, var(--muted));
+  margin: 5px 0 10px;
+  font-size: 11px;
 }
 .category-card .category-index,
 .category-card.sage .category-index {
@@ -4981,33 +4997,32 @@ textarea {
   outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
   outline-offset: 3px;
 }
+:root[data-scheme="dark"] .category-card .category-copy {
+  border-color: color-mix(in srgb, var(--gold) 30%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #0b120c 76%, transparent) 0%,
+    color-mix(in srgb, #0b120c 88%, transparent) 100%
+  );
+}
 :root[data-scheme="dark"] .category-card .category-copy h3 {
   color: var(--cream);
-  text-shadow: 0 1px 2px color-mix(in srgb, black 45%, transparent);
 }
 :root[data-scheme="dark"] .category-card .category-copy > p,
 :root[data-scheme="dark"] .category-card .category-cta {
-  color: color-mix(in srgb, var(--cream) 86%, var(--leaf));
-}
-:root[data-scheme="dark"] .category-card .category-image:after {
-  background:
-    linear-gradient(
-      100deg,
-      color-mix(in srgb, #0b120c 92%, transparent) 0%,
-      color-mix(in srgb, #0b120c 74%, transparent) 38%,
-      transparent 78%
-    );
+  color: color-mix(in srgb, var(--cream) 84%, var(--leaf));
 }
 @media (max-width: 860px) {
   .category-card {
     height: clamp(210px, 42vw, 260px);
   }
   .category-card .category-copy {
-    max-width: 76%;
-    padding: 20px 22px;
+    max-width: calc(100% - 32px);
+    margin: 0 16px 14px;
+    padding: 14px 16px 12px;
   }
   .category-card .category-copy h3 {
-    font-size: 24px;
+    font-size: 22px;
   }
 }
 @media (max-width: 560px) {
