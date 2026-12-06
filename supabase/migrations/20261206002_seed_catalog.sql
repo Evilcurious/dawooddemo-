@@ -1,6 +1,6 @@
 insert into public.dr_categories (name, slug, description, image, tone) values
-  ('Fruit',      'fruit',      'Sun-ripened fruit, chosen for flavour.',      '/images/hero.webp',       'peach'),
-  ('Vegetables', 'vegetables', 'Everyday vegetables, fresh from the market.', '/images/vegetables.webp', 'sage'),
+  ('Fruit',      'fruit',      'Sun-ripened fruit, chosen for flavour.',      '/images/category-fruit.webp',      'peach'),
+  ('Vegetables', 'vegetables', 'Everyday vegetables, fresh from the market.', '/images/category-vegetables.webp', 'sage'),
   ('Bundles',    'bundles',    'Mixed boxes for the week ahead.',             '/images/hero.webp',       'sage')
 on conflict (slug) do nothing;
 

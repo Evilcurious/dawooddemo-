@@ -100,12 +100,19 @@ export default function Home() {
               ))
             : categories.slice(0, 2).map((c, i) => (
                 <Link
-                  className={`category-card ${c.tone}`}
+                  className={`category-card ${c.tone} ${c.slug}`}
                   key={c.id}
                   to={`/${c.slug}`}
                 >
                   <div className="category-image">
-                    <img src={c.image} alt={`${c.name} collection`} />
+                    <img
+                      src={c.image}
+                      alt={`${c.name} collection`}
+                      width={900}
+                      height={i === 0 ? 900 : 506}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className="category-copy">
                     <span className="category-index">
