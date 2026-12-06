@@ -133,8 +133,8 @@ svg {
   flex-shrink: 0;
 }
 ::selection {
-  background: color-mix(in srgb, var(--leaf) 35%, transparent);
-  color: var(--text);
+  background: color-mix(in srgb, var(--gold) 46%, transparent);
+  color: color-mix(in srgb, var(--forest) 86%, #241a03);
 }
 .container {
   width: calc(100% - 11.6%);
@@ -4192,9 +4192,6 @@ textarea {
 :root[data-scheme="dark"] .btn-outline:hover {
   color: var(--text);
 }
-:root[data-scheme="dark"] .btn {
-  color: var(--cream);
-}
 :root[data-scheme="dark"] .btn-outline {
   background: transparent;
 }
@@ -4354,7 +4351,6 @@ textarea {
 }
 /* Hover: the lens tilts, the sheen slides down and gold rims the edge. */
 .lg:hover:not(:disabled),
-.btn:hover:not(:disabled),
 .btn-outline:hover:not(:disabled),
 .btn-cream:hover:not(:disabled),
 .add-small:hover:not(:disabled),
@@ -4374,7 +4370,6 @@ textarea {
     0 0 0 1px var(--gold-soft);
 }
 .lg:hover:not(:disabled):before,
-.btn:hover:not(:disabled):before,
 .btn-outline:hover:not(:disabled):before,
 .btn-cream:hover:not(:disabled):before,
 .add-small:hover:not(:disabled):before,
@@ -4388,7 +4383,6 @@ textarea {
   opacity: 0.95;
 }
 .lg:active:not(:disabled),
-.btn:active:not(:disabled),
 .btn-outline:active:not(:disabled),
 .btn-cream:active:not(:disabled),
 .add-small:active:not(:disabled),
@@ -4399,34 +4393,43 @@ textarea {
     0 1px 2px color-mix(in srgb, var(--forest) 26%, transparent) inset,
     0 2px 8px -4px color-mix(in srgb, var(--forest) 32%, transparent);
 }
-/* Primary action: a gold-tinted glass lens instead of a flat green block. */
+/* Primary action: a solid gold lens with dark ink. It has to stay legible at
+   every size (hero CTA, checkout, admin), so the glass sheen is laid *over* an
+   opaque gold base rather than a half-transparent green. */
 .btn {
   min-height: 48px;
-  border-color: color-mix(in srgb, var(--gold) 48%, white 22%);
+  border-color: color-mix(in srgb, var(--gold) 82%, #7a5a12);
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, white 34%, transparent) 0%,
-      color-mix(in srgb, var(--gold) 16%, transparent) 46%,
-      color-mix(in srgb, var(--forest) 58%, transparent) 100%
+      color-mix(in srgb, white 46%, transparent) 0%,
+      color-mix(in srgb, var(--gold) 96%, white 4%) 38%,
+      color-mix(in srgb, var(--gold) 88%, #8a6512) 100%
     ),
-    color-mix(in srgb, var(--forest) 74%, transparent);
-  color: color-mix(in srgb, var(--gold) 18%, #fffdf5);
-  font-weight: 600;
+    var(--gold);
+  color: color-mix(in srgb, var(--forest) 70%, #2a1f05);
+  font-weight: 650;
   letter-spacing: 0.01em;
-  text-shadow: 0 1px 1px color-mix(in srgb, var(--forest) 55%, transparent);
+  text-shadow: 0 1px 0 color-mix(in srgb, white 40%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 76%, transparent) inset,
+    0 -1px 2px color-mix(in srgb, #7a5a12 30%, transparent) inset,
+    0 10px 24px -12px color-mix(in srgb, var(--gold) 90%, transparent);
 }
 .btn:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--gold) 78%, white 14%);
-  color: #fffdf5;
+  border-color: color-mix(in srgb, var(--gold) 96%, white 4%);
+  color: color-mix(in srgb, var(--forest) 74%, #1f1600);
 }
 .btn:before {
   background: radial-gradient(
     ellipse at 50% -10%,
-    color-mix(in srgb, white 58%, transparent) 0%,
-    color-mix(in srgb, var(--gold) 22%, transparent) 40%,
-    transparent 66%
+    color-mix(in srgb, white 70%, transparent) 0%,
+    color-mix(in srgb, white 18%, transparent) 44%,
+    transparent 68%
   );
+}
+.btn svg {
+  color: inherit;
 }
 /* Secondary action: clear glass with a gold hairline. */
 .btn-outline {
@@ -4576,11 +4579,12 @@ textarea {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, white 16%, transparent) 0%,
-      color-mix(in srgb, var(--gold) 18%, transparent) 100%
+      color-mix(in srgb, var(--gold) 98%, white 2%) 0%,
+      color-mix(in srgb, var(--gold) 82%, #6a4d0c) 100%
     ),
-    color-mix(in srgb, var(--forest) 22%, transparent);
-  color: color-mix(in srgb, var(--gold) 20%, #fffdf5);
+    var(--gold);
+  color: color-mix(in srgb, var(--forest) 70%, #241a03);
+  border-color: color-mix(in srgb, var(--gold) 88%, #8a6512);
 }
 @media (prefers-reduced-motion: reduce) {
   .lg,
